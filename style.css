@@ -87,7 +87,7 @@ h1,h2,h3,.logo,.nl,.big,.talk,.bar,.btn-r,.btn-w,.sub,.sc-tab,.acc-h,.sn,.sn2{fo
 .steps h2{font-size:clamp(30px,3.6vw,54px);font-weight:600;max-width:900px;line-height:1.35}.sw{max-width:1280px;margin:0 auto}
 .steps ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:72px;counter-reset:none}
 .step{display:block;position:relative;opacity:0;transform:translate3d(0,28px,0);transition:opacity .7s cubic-bezier(.22,1,.36,1) var(--dl,0s),transform .7s cubic-bezier(.22,1,.36,1) var(--dl,0s);will-change:opacity,transform}
-.step.in{opacity:1;transform:none;will-change:auto}
+.step.show{opacity:1;transform:none;will-change:auto}
 .st-h{display:flex;align-items:center;gap:0;margin-bottom:28px;height:56px}
 .st-n{display:flex;align-items:center;justify-content:center;width:56px;height:56px;flex:none;border:1px solid var(--g5);font-family:'Unbounded',sans-serif;font-size:16px;line-height:1;direction:ltr;transition:background .3s,border-color .3s}
 .step:hover .st-n{background:var(--red);border-color:var(--red)}
