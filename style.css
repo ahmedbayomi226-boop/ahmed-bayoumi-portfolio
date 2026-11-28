@@ -135,3 +135,5 @@ select.in option{color:#000}.ta{height:140px;padding:16px 18px;resize:none}
 @media(max-width:620px){.steps ol{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:48px}.step{transform:translate3d(0,20px,0)}.st-h{margin-bottom:20px}.stats{gap:36px 0}.sn2{font-size:44px}.sl2{font-size:15px}.big{font-size:22vw}.talk{height:80px}}
 @media(max-width:560px){.fm{grid-template-columns:1fr}.stat{padding:0 14px}.hero h1{letter-spacing:-.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.step{opacity:1;transform:none}}
+
+.b3{margin-top:24px;font-size:18px}.b3 .und{color:#fff;border-bottom:1px solid rgba(255,255,255,.6)}
