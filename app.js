@@ -27,7 +27,7 @@ ph.forEach(function(e,i){var cx=x+i*270+115,d=(cx-W/2)/W;e.style.setProperty('--
 var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;scroll()})}},{passive:true});addEventListener('resize',scroll);scroll();
 // count up + steps in
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var t=e.target;
-if(t.classList.contains('sn2')){var to=+t.dataset.to,s=performance.now();(function f(n){var p=Math.min(1,(n-s)/1600),v=Math.round(to*(1-Math.pow(1-p,3)));t.firstChild.textContent=v;if(p<1)requestAnimationFrame(f)})(s)}else t.classList.add('in')})},{threshold:.3});
+if(t.classList.contains('sn2')){var to=+t.dataset.to,s=performance.now();(function f(n){var p=Math.min(1,(n-s)/1600),v=Math.round(to*(1-Math.pow(1-p,3)));t.firstChild.textContent=v;if(p<1)requestAnimationFrame(f)})(s)}else t.classList.add('show')})},{threshold:.3});
 $$('.sn2,.step').forEach(function(e){io.observe(e)});
 // form -> whatsapp
 $('#f').onsubmit=function(e){e.preventDefault();var f=e.target,msg='السلام عليكم، أنا '+f.n.value+(f.n2.value?' ('+f.n2.value+')':'')+'\nمحتاج: '+f.t.value+(f.d.value?'\n'+f.d.value:'');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank')};
