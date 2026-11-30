@@ -137,3 +137,10 @@ select.in option{color:#000}.ta{height:140px;padding:16px 18px;resize:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.step{opacity:1;transform:none}}
 
 .b3{margin-top:24px;font-size:18px}.b3 .und{color:#fff;border-bottom:1px solid rgba(255,255,255,.6)}
+
+.hero-en{max-width:760px;margin:20px auto 0;font-family:'Inter',sans-serif;font-size:clamp(15px,1.3vw,19px);color:var(--g7);line-height:1.5;text-align:center}
+.seo{padding:96px 24px 40px;background:#fff}.seo h2{font-size:clamp(28px,3.2vw,46px);font-weight:600;line-height:1.35;max-width:900px;margin-bottom:48px}
+.seo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.seo-grid h3{font-size:20px;font-weight:600;font-family:'Cairo';margin-bottom:10px}.seo-grid p{font-size:16px;line-height:1.8;color:var(--g7);font-family:'Cairo'}
+.seo-en{margin-top:40px;max-width:760px;font-family:'Inter',sans-serif;font-size:16px;line-height:1.7;color:var(--g7);text-align:left}
+@media(max-width:900px){.seo{padding:64px 24px 24px}}
