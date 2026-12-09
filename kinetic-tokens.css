@@ -1,0 +1,120 @@
+/* ==========================================================================
+   AB SOFTWARE DEVELOPER — "KINETIC" IDENTITY TOKENS  v1.0
+   Generated for ahmedb.is-a.dev. Import this file, or copy the :root block.
+
+   USAGE RULES
+   1. BADGE — cobalt rounded square (corner radius = 25% of the side), AB in cream
+      (Anton, cap height = 42% of the side), flare shadow offset 1:1 at 3.5% of
+      the side. Never rotate it, outline it, or set it on flare / busy photos.
+   2. MINIMUM SIZE — badge 24 px (drop the shadow under 40 px), full lockup 120 px wide.
+   3. CLEAR SPACE — keep free space equal to the badge corner radius on every side
+      of the badge and of the lockup. Nothing enters that margin.
+   4. COLOUR RATIO — cobalt 60 / cream 25 / flare 10 / black 5.
+      Flare is an accent only: shadow, rule, one word, never a background for text.
+   5. TYPE — Anton display only (short, uppercase), Archivo for text, Changa for
+      Arabic, JetBrains Mono for numbers, labels and captions.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Changa:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ---- core palette -------------------------------------------------- */
+  --ab-cobalt: #1B2BE0;
+  --ab-flare:  #FF5B22;
+  --ab-cream:  #FFF3E3;
+  --ab-black:  #0C0C0C;
+
+  /* ---- semantic roles ------------------------------------------------ */
+  --ab-bg:        var(--ab-cream);
+  --ab-surface:   var(--ab-cobalt);
+  --ab-ink:       var(--ab-black);
+  --ab-ink-muted: #5A5148;
+  --ab-on-dark:   var(--ab-cream);
+  --ab-accent:    var(--ab-flare);
+
+  /* ---- type ---------------------------------------------------------- */
+  --ab-font-display: "Anton", "Archivo", system-ui, sans-serif;
+  --ab-font-text:    "Archivo", system-ui, -apple-system, sans-serif;
+  --ab-font-arabic:  "Changa", "Archivo", system-ui, sans-serif;
+  --ab-font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* ---- mark geometry ------------------------------------------------- */
+  --ab-badge-radius: 25%;
+  --ab-badge-shadow: 0.035;        /* offset as a fraction of the badge side */
+  --ab-badge-shadow-size: 12px;    /* 24 px badge -> 0.84px, 300 px badge -> 10.5px */
+  --ab-clear-space: 25%;           /* of the badge side */
+
+  /* ---- spacing / grid ------------------------------------------------ */
+  --ab-space-1: 4px;
+  --ab-space-2: 8px;
+  --ab-space-3: 16px;
+  --ab-space-4: 24px;
+  --ab-space-5: 40px;
+  --ab-space-6: 64px;
+  --ab-space-7: 96px;
+
+  --ab-rule: 2px;
+  --ab-radius-sm: 6px;
+  --ab-radius-md: 16px;
+}
+
+/* ---- typography helpers ---------------------------------------------- */
+.ab-display {
+  font-family: var(--ab-font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+}
+.ab-h1 { font-size: clamp(40px, 7vw, 96px); }
+.ab-h2 { font-size: clamp(28px, 4vw, 56px); }
+
+.ab-text {
+  font-family: var(--ab-font-text);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ab-ink);
+}
+
+.ab-ar {
+  font-family: var(--ab-font-arabic);
+  font-weight: 700;
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 1.6;
+}
+
+.ab-num {
+  font-family: var(--ab-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.ab-label {
+  font-family: var(--ab-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ab-ink-muted);
+}
+
+/* ---- components ------------------------------------------------------- */
+.ab-button {
+  font-family: var(--ab-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 14px 22px;
+  border: 2px solid var(--ab-black);
+  background: var(--ab-cobalt);
+  color: var(--ab-cream);
+  box-shadow: 4px 4px 0 var(--ab-flare);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.ab-button:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ab-flare); }
+
+.ab-rule { height: var(--ab-rule); background: var(--ab-black); border: 0; }
+
+/* dark section (cobalt ground) */
+.ab-dark { background: var(--ab-cobalt); color: var(--ab-cream); }
+.ab-dark .ab-text, .ab-dark .ab-label { color: var(--ab-cream); }
