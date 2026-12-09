@@ -14,7 +14,7 @@ function grid(cv,col,bg){var c=cv.getContext('2d'),w,h,t=0;function rs(){var r=c
 function f(){t+=.4;c.clearRect(0,0,w,h);var s=46,ox=t%s,oy=t%s;c.strokeStyle=col;c.lineWidth=1;c.beginPath();for(var x=-s+ox;x<w;x+=s){c.moveTo(x,0);c.lineTo(x,h)}for(var y=-s+oy;y<h;y+=s){c.moveTo(0,y);c.lineTo(w,y)}c.stroke();
 for(var i=0;i<6;i++){var px=((i*197+t*2.2)%(w+s))-s/2,py=Math.round(((i*131)%h)/s)*s+oy;c.fillStyle=bg;c.fillRect(Math.round(px/s)*s+ox-s,py-s,s,s)}requestAnimationFrame(f)}
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)f();else{t=0;f=null}}
-grid($('#cv1'),'rgba(255,243,227,.16)','rgba(255,91,34,.10)');grid($('#cv2'),'rgba(255,243,227,.10)','rgba(255,91,34,.06)');
+grid($('#cv1'),'rgba(233,228,212,.10)','rgba(217,155,69,.10)');grid($('#cv2'),'rgba(233,228,212,.07)','rgba(217,155,69,.06)');
 // showreel scroll grow (eased toward target for smooth motion)
 var reel=$('#reel'),rs=$('.rs'),caps=['بوابة المواطن – السادات','طلبك – توصيل كفر داود','My Clinic – حجز العيادات','Bayoumi Store','معرض وليد بيومي'],sl=$$('.slide'),cur=0,pc=0,pt=0,run=false;
 function cl(x){return x<0?0:x>1?1:x}
