@@ -1,0 +1,15 @@
+/* AB Software Developer — NIGHT BUILD identity tokens
+   Values as specified. Do not re-tint. */
+:root{
+  --bg:#0B100E;
+  --panel:#161F1B;
+  --text:#E9E4D4;
+  --accent:#D99B45;
+  --muted:#6C8776;
+  --ink:#17191B;
+  --frame:rgba(233,228,212,.35);
+  --text-dim:rgba(233,228,212,.62);
+  --font-display:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --font-body:"IBM Plex Sans",system-ui,sans-serif;
+  --font-ar:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+}
