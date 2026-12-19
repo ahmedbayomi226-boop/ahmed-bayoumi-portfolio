@@ -99,3 +99,32 @@
     });
   }
 })();
+
+/* process films: muted autoplay while in view, tap for sound */
+(function(){
+  var clips=[].slice.call(document.querySelectorAll('.film video'));
+  if(!clips.length) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sound(v,on){
+    v.muted=!on;
+    var b=v.parentNode.querySelector('.sound');
+    if(b){ b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); }
+  }
+  function play(v){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  function solo(v){ clips.forEach(function(o){ if(o!==v) sound(o,false); }); }
+  clips.forEach(function(v){
+    v.addEventListener('click',function(){
+      if(v.paused){ play(v); sound(v,true); solo(v); return; }
+      if(v.muted){ sound(v,true); solo(v); } else { sound(v,false); }
+    });
+    var b=v.parentNode.querySelector('.sound');
+    if(b) b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); v.click(); });
+  });
+  if(reduce || !('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting) play(en.target); else en.target.pause();
+    });
+  },{threshold:0.4});
+  clips.forEach(function(v){ io.observe(v); });
+})();

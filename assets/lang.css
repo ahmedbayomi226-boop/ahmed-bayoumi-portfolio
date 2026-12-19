@@ -83,3 +83,11 @@ html[dir="rtl"] .card .meta{flex-wrap:wrap;gap:6px 12px}
 .contact-row{align-items:baseline}
 .contact-row a.direct,.contact-row span{min-width:0;max-width:100%}
 .contact-row a.direct{white-space:normal}
+
+/* process films */
+html[dir="rtl"] .film h3{font-family:"IBM Plex Sans Arabic",Archivo,system-ui,sans-serif;font-stretch:normal;
+  text-transform:none;letter-spacing:0;font-size:clamp(17px,4.4vw,20px)}
+html[dir="rtl"] .film .cat,
+html[dir="rtl"] .film .sound{letter-spacing:0;text-transform:none;font-size:11px}
+html[dir="rtl"] .film .meta{flex-wrap:wrap;gap:6px 12px}
+html[dir="rtl"] .films-head p{font-size:14px;line-height:1.85}
