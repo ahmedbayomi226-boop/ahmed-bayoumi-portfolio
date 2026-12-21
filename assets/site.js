@@ -144,10 +144,15 @@
   var i=0;
   if(total) total.textContent=('0'+items.length).slice(-2);
   function rtl(){ return document.documentElement.getAttribute('dir')==='rtl'; }
+  function maxIndex(){
+    var p=pitch();
+    if(p<2) return 0;
+    return Math.max(0, Math.min(items.length-1, Math.round(maxScroll()/p)));
+  }
   function paint(){
     if(num) num.textContent=('0'+(i+1)).slice(-2);
     if(prev) prev.disabled = i<=0;
-    if(next) next.disabled = i>=items.length-1;
+    if(next) next.disabled = i>=maxIndex();
   }
   function pitch(){
     if(items.length>1){
@@ -159,24 +164,18 @@
   }
   function maxScroll(){ return Math.max(0, track.scrollWidth-track.clientWidth); }
   function nearest(){
-    var max=maxScroll(), pos=Math.abs(track.scrollLeft);
-    if(max>2 && pos>=max-6) return items.length-1;
-    if(max>2 && pos<=2) return 0;
-    var t=track.getBoundingClientRect(), start=rtl()?t.right:t.left, best=0, bd=1e9;
-    items.forEach(function(el,k){
-      var r=el.getBoundingClientRect();
-      var d=Math.abs((rtl()?r.right:r.left)-start);
-      if(d<bd){ bd=d; best=k; }
-    });
-    return best;
+    var p=pitch();
+    if(p<2) return 0;
+    var k=Math.round(Math.abs(track.scrollLeft)/p);
+    return Math.max(0, Math.min(maxIndex(), k));
   }
   function toIndex(k){
     var want=Math.max(0,Math.min(maxScroll(), k*pitch()));
     track.scrollTo({left: rtl()? -want : want, behavior: reduce?'auto':'smooth'});
   }
   function step(dir){
-    var cur=nearest();
-    var target=Math.max(0, Math.min(items.length-1, cur+dir));
+    var cur=nearest(), lim=maxIndex();
+    var target=Math.max(0, Math.min(lim, cur+dir));
     if(target===cur) return;
     toIndex(target);
   }
