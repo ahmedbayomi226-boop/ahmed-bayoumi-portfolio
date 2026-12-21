@@ -295,6 +295,7 @@ footer a:hover{color:var(--red)}
 .revs{position:relative;margin-top:clamp(4px,.8vw,10px)}
 .rev-track{--revcard:clamp(276px,44vw,452px);
   list-style:none;margin:0;padding:16px clamp(10px,2.4vw,26px) 28px;display:flex;gap:clamp(16px,2.2vw,28px);
+  scroll-padding-inline:clamp(10px,2.4vw,26px);
   overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;
   scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
   outline:0}
@@ -353,7 +354,7 @@ html[dir="rtl"] .rev-btn svg{transform:scaleX(-1)}
 .rev-count b{color:var(--red);font-size:14px}
 .rev-note{margin:16px 0 0;color:var(--ink-soft);font:400 13px/1.7 Cairo,Inter,system-ui,sans-serif;max-width:56ch}
 @media(max-width:620px){
-  .rev-track{gap:14px;padding:14px 8px 24px}
+  .rev-track{gap:14px;padding:14px 8px 24px;scroll-padding-inline:8px}
   .rev-track{--revcard:min(80vw,340px)}
   .revs{--revfade:26px}
   .rev-nav{gap:10px}
