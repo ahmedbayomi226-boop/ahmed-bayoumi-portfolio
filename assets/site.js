@@ -128,3 +128,58 @@
   },{threshold:0.4});
   clips.forEach(function(v){ io.observe(v); });
 })();
+
+/* client reviews: swipe on touch, arrows + keyboard on desktop, RTL aware */
+(function(){
+  var box=document.getElementById('revs');
+  if(!box) return;
+  var track=document.getElementById('revTrack');
+  var items=[].slice.call(track.children);
+  if(!items.length) return;
+  var prev=box.querySelector('[data-rev="prev"]');
+  var next=box.querySelector('[data-rev="next"]');
+  var num=document.getElementById('revNum');
+  var total=document.getElementById('revTotal');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i=0;
+  if(total) total.textContent=('0'+items.length).slice(-2);
+  function rtl(){ return document.documentElement.getAttribute('dir')==='rtl'; }
+  function paint(){
+    if(num) num.textContent=('0'+(i+1)).slice(-2);
+    if(prev) prev.disabled = i<=0;
+    if(next) next.disabled = i>=items.length-1;
+  }
+  function go(k){
+    i=Math.max(0,Math.min(items.length-1,k));
+    paint();
+    items[i].scrollIntoView({behavior: reduce?'auto':'smooth', block:'nearest', inline:'start'});
+  }
+  function nearest(){
+    var max=track.scrollWidth-track.clientWidth;
+    var pos=Math.abs(track.scrollLeft);
+    if(max>2 && pos>=max-6) return items.length-1;
+    if(max>2 && pos<=2) return 0;
+    var t=track.getBoundingClientRect(), start=rtl()?t.right:t.left;
+    var best=0, bd=1e9;
+    items.forEach(function(el,k){
+      var r=el.getBoundingClientRect();
+      var d=Math.abs((rtl()?r.right:r.left)-start);
+      if(d<bd){ bd=d; best=k; }
+    });
+    return best;
+  }
+  var tick=null;
+  track.addEventListener('scroll',function(){
+    if(tick) return;
+    tick=setTimeout(function(){ tick=null; i=nearest(); paint(); },130);
+  },{passive:true});
+  if(prev) prev.addEventListener('click',function(){ go(i-1); });
+  if(next) next.addEventListener('click',function(){ go(i+1); });
+  track.addEventListener('keydown',function(e){
+    var fwd = rtl()?'ArrowLeft':'ArrowRight';
+    var back= rtl()?'ArrowRight':'ArrowLeft';
+    if(e.key===fwd){ e.preventDefault(); e.stopPropagation(); go(i+1); }
+    else if(e.key===back){ e.preventDefault(); e.stopPropagation(); go(i-1); }
+  });
+  paint();
+})();
