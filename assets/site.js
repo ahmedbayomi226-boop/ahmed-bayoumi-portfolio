@@ -188,15 +188,12 @@
     box.classList.toggle('rev-fade-start', atEnd&&!atStart);
     box.classList.toggle('rev-fade-both', !atStart&&!atEnd);
   }
-  /* reserve trailing space so every card can sit exactly at the start edge:
-     one arrow press then always advances exactly one card, at every width */
+  /* no trailing spacer: the track ends with the last card, so the final step
+     lands on a full row instead of leaving an empty gutter beside it */
   function layout(){
     track.style.setProperty('--revpad','0px');
     var p=pitch(), m=maxScroll(), fits=m<=2;
     box.classList.toggle('rev-static', fits);
-    if(!fits){
-      track.style.setProperty('--revpad', Math.max(0,(items.length-1)*p-m)+'px');
-    }
     i = fits ? 0 : nearest();
     paint();
     fades();
