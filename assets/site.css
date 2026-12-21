@@ -293,13 +293,34 @@ footer a:hover{color:var(--red)}
 
 /* ---------- client reviews ---------- */
 .revs{position:relative;margin-top:clamp(4px,.8vw,10px)}
-.rev-track{list-style:none;margin:0;padding:16px 4px 28px;display:flex;gap:clamp(16px,2.2vw,28px);
+.rev-track{--revcard:clamp(276px,44vw,452px);
+  list-style:none;margin:0;padding:16px clamp(10px,2.4vw,26px) 28px;display:flex;gap:clamp(16px,2.2vw,28px);
   overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;
   scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
   outline:0}
+.rev-track::after{content:"";flex:0 0 var(--revpad,0px);align-self:stretch;pointer-events:none}
+.revs{--revfade:46px}
+/* soft edge only where a card actually continues past the frame */
+html[dir="rtl"] .revs.rev-fade-end .rev-track{
+  -webkit-mask-image:linear-gradient(to left,#000 calc(100% - var(--revfade)),transparent 100%);
+  mask-image:linear-gradient(to left,#000 calc(100% - var(--revfade)),transparent 100%)}
+html[dir="ltr"] .revs.rev-fade-end .rev-track{
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - var(--revfade)),transparent 100%);
+  mask-image:linear-gradient(to right,#000 calc(100% - var(--revfade)),transparent 100%)}
+html[dir="rtl"] .revs.rev-fade-start .rev-track{
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--revfade));
+  mask-image:linear-gradient(to right,transparent 0,#000 var(--revfade))}
+html[dir="ltr"] .revs.rev-fade-start .rev-track{
+  -webkit-mask-image:linear-gradient(to left,transparent 0,#000 var(--revfade));
+  mask-image:linear-gradient(to left,transparent 0,#000 var(--revfade))}
+.revs.rev-fade-both .rev-track{
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--revfade),#000 calc(100% - var(--revfade)),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 var(--revfade),#000 calc(100% - var(--revfade)),transparent 100%)}
+.rev-static .rev-track{overflow:visible;scroll-snap-type:none;padding-inline:0}
+.rev-static .rev-nav{display:none}
 .rev-track::-webkit-scrollbar{display:none}
 .rev-track:focus-visible{outline:2px dashed rgba(42,26,15,.45);outline-offset:6px}
-.rev{flex:0 0 clamp(276px,44vw,452px);scroll-snap-align:start;position:relative;margin:0;
+.rev{flex:0 0 var(--revcard);scroll-snap-align:start;position:relative;margin:0;
   padding:14px 14px 18px;transform:rotate(-.8deg);display:flex;flex-direction:column;
   filter:drop-shadow(0 12px 14px rgba(78,48,16,.24))}
 .rev:nth-child(2n){transform:rotate(.9deg)}
@@ -332,7 +353,8 @@ html[dir="rtl"] .rev-btn svg{transform:scaleX(-1)}
 .rev-count b{color:var(--red);font-size:14px}
 .rev-note{margin:16px 0 0;color:var(--ink-soft);font:400 13px/1.7 Cairo,Inter,system-ui,sans-serif;max-width:56ch}
 @media(max-width:620px){
-  .rev-track{gap:14px;padding:14px 2px 24px}
-  .rev{flex-basis:min(80vw,340px)}
+  .rev-track{gap:14px;padding:14px 8px 24px}
+  .rev-track{--revcard:min(80vw,340px)}
+  .revs{--revfade:26px}
   .rev-nav{gap:10px}
 }
