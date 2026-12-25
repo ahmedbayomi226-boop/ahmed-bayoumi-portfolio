@@ -1,8 +1,8 @@
 @font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2) format('woff2')}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format('woff2')}
-@font-face{font-family:Cairo;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cairo-400.ttf) format('truetype')}
-@font-face{font-family:Cairo;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cairo-700.ttf) format('truetype')}
-@font-face{font-family:Rubik;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/rubik-800.ttf) format('truetype')}
+@font-face{font-family:Cairo;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cairo-400.woff2) format('woff2')}
+@font-face{font-family:Cairo;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cairo-700.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/rubik-800.woff2) format('woff2')}
 
 :root{
   --card:#C9A276; --card-d:#B08A5C; --paper:#FBF4E6; --paper-2:#F1E0C2; --paper-3:#FFFCF4;

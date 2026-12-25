@@ -47,10 +47,17 @@
     img.src=img.getAttribute('data-src');
     img.removeAttribute('data-src');
   }
-  load(1);
-  var rest=function(){ load(2); load(3); load(4); };
-  if('requestIdleCallback' in window) requestIdleCallback(rest,{timeout:1800});
-  else setTimeout(rest,1200);
+  /* the other slides are hidden until the reel advances: load them once the
+     first slide's image is in, so they never compete with it */
+  var heroImg=slides[0]&&slides[0].querySelector('img');
+  function afterHero(fn){
+    if(heroImg && !heroImg.complete){ heroImg.addEventListener('load',fn,{once:true}); heroImg.addEventListener('error',fn,{once:true}); }
+    else setTimeout(fn,400);
+  }
+  afterHero(function(){ load(1); });
+  var rest=function(){ load(2); load(3); load(4); load(5); };
+  if('requestIdleCallback' in window) requestIdleCallback(rest,{timeout:4000});
+  else setTimeout(rest,2500);
 
   paint(); restart();
 
@@ -120,6 +127,16 @@
     var b=v.parentNode.querySelector('.sound');
     if(b) b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); v.click(); });
   });
+  /* posters load only when the films come near */
+  var posters=[].slice.call(document.querySelectorAll('.film video[data-poster]'));
+  if(posters.length && 'IntersectionObserver' in window){
+    var pio=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){ var v=en.target; v.setAttribute('poster',v.getAttribute('data-poster')); v.removeAttribute('data-poster'); pio.unobserve(v); }
+      });
+    },{rootMargin:'600px 0px'});
+    posters.forEach(function(v){ pio.observe(v); });
+  }
   if(reduce || !('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(es){
     es.forEach(function(en){
@@ -215,4 +232,35 @@
   if(document.fonts && document.fonts.ready && document.fonts.ready.then){ document.fonts.ready.then(layout); }
   window.addEventListener('load',layout);
   layout();
+})();
+
+/* review screenshots: the first two load with the page, the rest when the section nears */
+(function(){
+  var box=document.getElementById('revs');
+  if(!box) return;
+  var imgs=[].slice.call(box.querySelectorAll('img[data-src]'));
+  if(!imgs.length) return;
+  function load(){
+    imgs.forEach(function(im){
+      var src=im.getAttribute('data-src');
+      if(src){ im.src=src; im.removeAttribute('data-src'); }
+    });
+  }
+  if(!('IntersectionObserver' in window)){ load(); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ load(); io.disconnect(); } });
+  },{rootMargin:'1200px 0px'});
+  io.observe(box);
+})();
+
+/* book covers: load when the books section nears */
+(function(){
+  var box=document.querySelector('.books');
+  if(!box) return;
+  var imgs=[].slice.call(box.querySelectorAll('img[data-src]'));
+  if(!imgs.length) return;
+  function load(){ imgs.forEach(function(im){ var src=im.getAttribute('data-src'); if(src){ im.src=src; im.removeAttribute('data-src'); } }); }
+  if(!('IntersectionObserver' in window)){ load(); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ load(); io.disconnect(); } }); },{rootMargin:'600px 0px'});
+  io.observe(box);
 })();
