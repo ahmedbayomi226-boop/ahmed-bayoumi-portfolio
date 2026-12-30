@@ -25,6 +25,43 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/lang.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23C9A276'/%3E%3Crect x='3' y='3' width='26' height='26' fill='%23B3271E'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='700' fill='%23FBF4E6' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E">
+<style>
+/* ---------- mobile menu ---------- */
+.navtoggle{display:none;place-items:center;width:44px;height:40px;padding:0;border:0;
+  background:var(--paper-2);color:var(--ink);cursor:pointer;transform:rotate(1.4deg);
+  clip-path:polygon(3% 6%,97% 0,100% 94%,1% 100%);
+  transition:background .2s ease,color .2s ease}
+.navtoggle:hover{background:var(--ink);color:var(--paper)}
+.navtoggle:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.navtoggle .bars{display:grid;gap:4px;width:20px}
+.navtoggle .bars i{display:block;height:2px;background:currentColor;
+  transition:transform .25s ease,opacity .2s ease}
+.navtoggle[aria-expanded="true"] .bars i:first-child{transform:translateY(6px) rotate(45deg)}
+.navtoggle[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
+.navtoggle[aria-expanded="true"] .bars i:last-child{transform:translateY(-6px) rotate(-45deg)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.mnav{display:none;position:absolute;top:calc(100% + 6px);inset-inline:12px;z-index:61;
+  flex-direction:column;gap:8px;padding:14px;max-height:calc(100svh - 96px);overflow-y:auto;
+  background:var(--paper);background-image:var(--grain);
+  filter:drop-shadow(0 10px 16px rgba(78,48,16,.34));
+  opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .22s ease,transform .28s cubic-bezier(.16,1,.3,1),visibility .28s}
+.mnav.is-open{opacity:1;visibility:visible;transform:none}
+.mnav a{display:block;padding:12px 16px;background:var(--paper-2);color:var(--ink-soft);text-align:center;
+  font:700 15px/1.2 Cairo,system-ui,sans-serif;clip-path:polygon(2% 8%,98% 0,100% 94%,1% 100%);
+  transition:background .2s ease,color .2s ease}
+.mnav a:hover{background:var(--ink);color:var(--paper)}
+.mnav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mnav .btn{margin-top:4px;justify-content:center;padding:13px 18px 15px;font-size:15px;
+  background:var(--red);color:#FFF6E4;transform:rotate(-1.2deg);
+  clip-path:polygon(2% 6%,98% 0,100% 95%,1% 100%)}
+@media(max-width:860px){
+  .navtoggle{display:grid;margin-inline-start:auto}
+  .mnav{display:flex}
+}
+</style>
 </head>
 <body>
 
@@ -42,6 +79,18 @@
     <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
   </div>
   <a class="btn btn-sig open" href="#contact" data-en="Open for projects">مفتوح للمشاريع</a>
+  <button class="navtoggle" type="button" id="navToggle" aria-expanded="false" aria-controls="mnav">
+    <span class="sr-only" data-en="Menu">القائمة</span>
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <nav class="mnav" id="mnav">
+    <a href="#work" data-en="Work">أعمالي</a>
+    <a href="brand-identity.html" data-en="Brand identity">الهوية البصرية</a>
+    <a href="#studio" data-en="Studio">خدماتي</a>
+    <a href="#reviews" data-en="Reviews">آراء العملاء</a>
+    <a href="#contact" data-en="Contact">تواصل</a>
+    <a class="btn btn-sig" href="#contact" data-en="Open for projects">مفتوح للمشاريع</a>
+  </nav>
 </header>
 
 <main>
@@ -355,5 +404,40 @@
 
 <script src="assets/site.js" defer></script>
 <script src="assets/lang.js"></script>
+<script>
+(function(){
+  var t=document.getElementById('navToggle'), m=document.getElementById('mnav');
+  if(!t||!m) return;
+  var links=[].slice.call(m.querySelectorAll('a'));
+  function isOpen(){return t.getAttribute('aria-expanded')==='true'}
+  function set(open,moveFocus){
+    t.setAttribute('aria-expanded',open?'true':'false');
+    m.classList.toggle('is-open',open);
+    if(!moveFocus) return;
+    if(open){ if(links[0]) links[0].focus({preventScroll:true}); }
+    else { t.focus({preventScroll:true}); }
+  }
+  t.addEventListener('click',function(e){
+    e.stopPropagation();
+    set(!isOpen(),true);
+  });
+  m.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a');
+    if(a) set(false,false);
+  });
+  document.addEventListener('click',function(e){
+    if(!isOpen()) return;
+    if(m.contains(e.target)||t.contains(e.target)) return;
+    set(false,false);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'||!isOpen()) return;
+    set(false,true);
+  });
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>860&&isOpen()) set(false,false);
+  });
+})();
+</script>
 </body>
 </html>
