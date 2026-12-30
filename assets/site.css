@@ -253,9 +253,9 @@ footer a:hover{color:var(--red)}
 @media(max-width:1040px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card.wide{grid-column:span 2}
+  nav.main{display:none}
 }
 @media(max-width:860px){
-  nav.main{display:none}
   .hero{grid-template-columns:1fr;min-height:auto;padding-top:clamp(100px,22vw,130px)}
   .hero-copy{grid-column:1;grid-row:1;order:1;text-align:center}
   .reel::after{inset-block-start:-18px;inset-inline-start:-10px;width:52px}
