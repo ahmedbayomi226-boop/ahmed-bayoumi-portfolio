@@ -57,7 +57,7 @@
 .mnav .btn{margin-top:4px;justify-content:center;padding:13px 18px 15px;font-size:15px;
   background:var(--red);color:#FFF6E4;transform:rotate(-1.2deg);
   clip-path:polygon(2% 6%,98% 0,100% 95%,1% 100%)}
-@media(max-width:860px){
+@media(max-width:1040px){
   .navtoggle{display:grid;margin-inline-start:auto}
   .mnav{display:flex}
 }
@@ -435,7 +435,7 @@
     set(false,true);
   });
   window.addEventListener('resize',function(){
-    if(window.innerWidth>860&&isOpen()) set(false,false);
+    if(window.innerWidth>1040&&isOpen()) set(false,false);
   });
 })();
 </script>
